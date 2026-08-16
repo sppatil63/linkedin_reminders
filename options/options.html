@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LinkedIn Connection Reminders — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <h1>LinkedIn Connection Reminders</h1>
+
+    <section>
+      <label for="keywords">
+        Keywords to match (one per line, or comma-separated)<br />
+        <small>Matched case-insensitively against each person's name and headline/company — e.g. "aixbio".</small>
+      </label>
+      <textarea id="keywords" rows="5" placeholder="aixbio"></textarea>
+    </section>
+
+    <section>
+      <label for="interval">Reminder check interval (minutes)</label>
+      <input type="number" id="interval" min="15" step="15" />
+    </section>
+
+    <section>
+      <label>
+        <input type="checkbox" id="notifications" />
+        Show a desktop notification when someone is waiting for a message
+      </label>
+    </section>
+
+    <section>
+      <button id="save" type="button">Save</button>
+      <span id="save-status"></span>
+    </section>
+
+    <section class="danger">
+      <h2>Danger zone</h2>
+      <p>Removes every tracked person (invites, connections, suggestions). Settings are kept.</p>
+      <button id="clear-data" type="button">Clear all tracked people</button>
+    </section>
+
+    <script src="../lib/constants.js"></script>
+    <script src="../lib/matcher.js"></script>
+    <script src="../lib/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
