@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AIxBio LinkedIn Reminders</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title">
+      <img src="../icons/icon32.png" alt="" />
+      <span>AIxBio Reminders</span>
+    </div>
+    <button id="openOptions" title="Settings">⚙</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="toMessage">To Message</button>
+    <button class="tab" data-tab="untapped">Untapped</button>
+    <button class="tab" data-tab="suggestions">Suggestions</button>
+    <button class="tab" data-tab="pending">Pending</button>
+  </nav>
+
+  <main id="content"></main>
+
+  <template id="rowTemplate">
+    <div class="row">
+      <div class="row-main">
+        <a class="row-name" target="_blank" rel="noopener"></a>
+        <span class="row-tag aixbio-tag" hidden>AIxBio</span>
+        <p class="row-snippet"></p>
+      </div>
+      <div class="row-actions"></div>
+    </div>
+  </template>
+
+  <p class="empty" id="emptyState" hidden></p>
+
+  <footer>
+    <span id="footerHint">Scanning happens automatically as you browse LinkedIn's Connections, Sent Invitations, and My Network pages.</span>
+  </footer>
+
+  <script src="../lib/keywords.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AIxBio LinkedIn Reminders — Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      max-width: 560px;
+      margin: 32px auto;
+      color: #1d1d1d;
+    }
+    h1 { font-size: 18px; }
+    h2 { font-size: 14px; margin-top: 28px; }
+    p.hint { color: #666; font-size: 12.5px; line-height: 1.5; }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 16px; }
+    input[type="number"] {
+      width: 80px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    button {
+      margin-top: 20px;
+      background: #0a66c2;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #status { margin-left: 10px; font-size: 12.5px; color: #2a8a4a; }
+    .danger-zone { margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee; }
+    .danger-zone button { background: #c0392b; }
+  </style>
+</head>
+<body>
+  <h1>AIxBio LinkedIn Reminders — Settings</h1>
+  <p class="hint">
+    This extension only reads LinkedIn pages you already visit (Connections, Sent
+    Invitations, My Network suggestions, and profiles) and stores what it finds
+    locally in your browser. It never automates Connect or Message clicks for you.
+  </p>
+
+  <h2>AIxBio keywords</h2>
+  <p class="hint">
+    One keyword or phrase per line. A person is tagged "AIxBio" when any of these
+    appear in their headline, About section, or connection card text (case-insensitive).
+  </p>
+  <textarea id="keywords"></textarea>
+
+  <h2>Reminder notifications</h2>
+  <label for="notifyEveryHours">Remind me at most every (hours)</label>
+  <div class="row">
+    <input type="number" id="notifyEveryHours" min="1" max="168" />
+  </div>
+
+  <label>
+    <input type="checkbox" id="badgeEnabled" />
+    Show unread count on the toolbar icon
+  </label>
+
+  <div>
+    <button id="save">Save settings</button>
+    <span id="status"></span>
+  </div>
+
+  <div class="danger-zone">
+    <h2>Reset</h2>
+    <p class="hint">Clears every tracked person (pending invites, reminders, suggestions, connections). Settings are kept.</p>
+    <button id="clearData">Clear all tracked people</button>
+  </div>
+
+  <script src="../lib/keywords.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
