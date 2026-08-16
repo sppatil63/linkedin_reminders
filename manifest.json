@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Connection Reminders",
+  "version": "0.1.0",
+  "description": "Reminds you to message LinkedIn connections once they accept your invite, surfaces new people worth connecting with, and highlights existing connections you haven't reached out to yet — filtered by your own keywords (e.g. AIxBio).",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/mynetwork/invitation-manage/sent/*"],
+      "js": ["lib/constants.js", "lib/matcher.js", "lib/dom.js", "lib/storage.js", "content/sent-invitations.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/mynetwork/invite-connect/connections/*",
+        "https://www.linkedin.com/mynetwork/invitation-manage/connections/*"
+      ],
+      "css": ["content/connections.css"],
+      "js": ["lib/constants.js", "lib/matcher.js", "lib/dom.js", "lib/storage.js", "content/connections.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.linkedin.com/messaging/*"],
+      "js": ["lib/constants.js", "lib/matcher.js", "lib/dom.js", "lib/storage.js", "content/messaging.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.linkedin.com/mynetwork/grow/*",
+        "https://www.linkedin.com/mynetwork/"
+      ],
+      "js": ["lib/constants.js", "lib/matcher.js", "lib/dom.js", "lib/storage.js", "content/suggestions.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LinkedIn Connection Reminders</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>LinkedIn Reminders</h1>
+      <button id="open-options" title="Settings" type="button">⚙️</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="to-message">To message</button>
+      <button class="tab-btn" data-tab="suggestions">Suggestions</button>
+    </nav>
+
+    <section id="tab-to-message" class="tab-panel active">
+      <p class="hint">
+        People who accepted your invite (or matched while scanning your
+        connections) and haven't been marked as contacted yet.
+      </p>
+      <ul id="to-message-list" class="people-list"></ul>
+      <p id="to-message-empty" class="empty-state" hidden>Nothing pending. Visit your
+        <em>Connections</em> or <em>Sent invitations</em> page on LinkedIn to scan.</p>
+    </section>
+
+    <section id="tab-suggestions" class="tab-panel">
+      <p class="hint">
+        People matching your keywords seen in "People you may know". Connecting is
+        always your call — this only tracks who showed up.
+      </p>
+      <ul id="suggestions-list" class="people-list"></ul>
+      <p id="suggestions-empty" class="empty-state" hidden>No suggestions yet. Visit
+        <em>My Network</em> on LinkedIn to scan.</p>
+    </section>
+
+    <footer>
+      <span id="keyword-summary"></span>
+    </footer>
+
+    <script src="../lib/constants.js"></script>
+    <script src="../lib/matcher.js"></script>
+    <script src="../lib/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
